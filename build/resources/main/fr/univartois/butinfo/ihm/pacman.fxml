@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="355.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univartois.butinfo.ihm.PacManController">
+   <children>
+      <Button layoutX="28.0" layoutY="240.0" mnemonicParsing="false" onAction="#Restart" prefHeight="67.0" prefWidth="148.0" text="Button" />
+      <Label layoutX="28.0" layoutY="33.0" prefHeight="67.0" prefWidth="193.0" text="PacMan" textAlignment="CENTER">
+         <font>
+            <Font size="37.0" />
+         </font>
+      </Label>
+      <Label fx:id="Lifeindicator" layoutX="28.0" layoutY="87.0" prefHeight="67.0" prefWidth="125.0" text="Score:" textAlignment="CENTER">
+         <font>
+            <Font size="21.0" />
+         </font>
+      </Label>
+      <Label layoutX="28.0" layoutY="155.0" text="Vie:">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
+      <StackPane layoutX="400.0" layoutY="163.0">
+         <children>
+            <GridPane fx:id="GameGrid">
+
+            </GridPane>
+            <GridPane fx:id="GameGrid1">
+
+            </GridPane>
+         </children>
+      </StackPane>
+   </children>
+</Pane>
