@@ -123,5 +123,7 @@ public abstract class AbstractCharacter {
     public void decHealth() {
         health--;
     }
-
+    protected Partie getPartie() {
+        return partie;
+    }
 }

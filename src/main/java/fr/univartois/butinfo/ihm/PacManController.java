@@ -16,25 +16,34 @@
 
 package fr.univartois.butinfo.ihm;
 
+
 import java.net.URL;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.util.Duration;
 
 import java.util.Random;
 
 public class PacManController {
+	private Scene moove;
 	private static final Random RANDOM=new Random();
 	private int hauteur=36;
 	private int lageur=28;
@@ -42,7 +51,9 @@ public class PacManController {
 	ImageView printPlayer; 
 	String img1="/fr/univartois/butinfo/ihm/images/wall.png";
 	String img2="/fr/univartois/butinfo/ihm/images/path.png";
-	
+
+
+
 	public void getHauteur(int hauteur) {
 		this.hauteur=hauteur;
 	}
@@ -66,15 +77,16 @@ public class PacManController {
 	public void setlageur(int lageur) {
 		this.lageur=lageur;
 	}
-	
-	private Image loadImage(String imagename) {
-	    try {
-	        URL url = getClass().getResource("images/" + imagename + ".png");
-	        return new Image(url.toExternalForm(), 16, 16, true, true);
 
-	    } catch (NullPointerException | IllegalArgumentException e) {
-	        throw new NoSuchElementException("Could not load image", e);
-	    }
+	private Image loadImage(String imagename) {
+		try {
+			URL url = getClass().getResource("/fr/univartois/butinfo/ihm/images/" + imagename + ".png");
+			System.out.println("imagename = [" + imagename + "]");
+			System.out.println("url = " + url);
+			return new Image(url.toExternalForm(), 16, 16, true, true);
+		} catch (NullPointerException | IllegalArgumentException e) {
+			throw new NoSuchElementException("Could not load image: " + imagename, e);
+		}
 	}
 
     public void setMap(GameMap map ) {
@@ -140,19 +152,64 @@ public class PacManController {
 	    
 	   
 	}
-	
-	
-	public void addCharacter(Player player) {
+
+
+	public void addCharacter(AbstractCharacter  player) {
 		List<Tile> list=partie.getMap().getEmptyTiles();
 		Tile tile = list.get(RANDOM.nextInt(list.size()));
 		player.setPosition(tile.getRow(),tile.getColumn());
 		ImageView playerView=new ImageView();
 		playerView.setImage(loadImage(player.getName()));
 		GameGrid1.add(playerView, tile.getColumn(), tile.getRow());
-		
+		if (player instanceof Player) {
+			linkPlayerGridPane((Player) player, playerView);
+		}
+		else {
+			player.getColumnPropitie().addListener((obs, oldVal, newVal) -> {
+				GridPane.setColumnIndex(playerView, newVal.intValue());
+			});
+			player.getRowPropitie().addListener((obs, oldVal, newVal) -> {
+				GridPane.setRowIndex(playerView, newVal.intValue());
+			});
+		}
 
 		
 	}
-    
-    
+
+	public void setScene(Scene moove) {
+		if (partie == null) return;
+		moove.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+			switch (event.getCode()) {
+				case UP:
+					System.out.println("Touche HAUT détectée !");
+					partie.playerToUp();
+					break;
+				case DOWN:
+					partie.playerToDown();
+					break;
+				case LEFT:
+					partie.playerToLeft();
+					break;
+				case RIGHT:
+					partie.playerToRight();
+					break;
+			}
+			event.consume();
+		});
+
+	}
+	private Timeline timeline;
+
+	public void animate() {
+		this.timeline = new Timeline(
+				new KeyFrame(Duration.seconds(1), e -> partie.moveGhosts()));
+		this.timeline.setCycleCount(Animation.INDEFINITE);
+		this.timeline.play();
+	}
+
+
+
+
+
+
 }

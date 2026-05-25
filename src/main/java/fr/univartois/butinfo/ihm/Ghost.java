@@ -1,5 +1,5 @@
 package fr.univartois.butinfo.ihm;
-
+import java.util.Random;
 /**
  * Ce logiciel est distribué à des fins éducatives.
  *
@@ -24,10 +24,11 @@ package fr.univartois.butinfo.ihm;
  * @version 0.1.0
  */
 public class Ghost extends AbstractCharacter {
-	
+	Random rand = new Random();
 	/**
 	 * La couleur de ce fantôme.
 	 */
+
 	private String color;
 
 	/**
@@ -35,8 +36,9 @@ public class Ghost extends AbstractCharacter {
 	 *
 	 * @param color La couleur du fantôme.
 	 */
-	public Ghost(String color,Partie partie) {
-		super(Integer.MAX_VALUE,partie);
+	public Ghost(String color, Partie partie) {
+		super(Integer.MAX_VALUE, partie);
+		this.color = color;
 	}
 
 	/*
@@ -47,6 +49,16 @@ public class Ghost extends AbstractCharacter {
 	@Override
 	public String getName() {
 		return color;
+	}
+
+	public void moveRandomly(AbstractCharacter player) {
+		int moove = new Random().nextInt(4);
+		switch (moove) {
+			case 0: getPartie().mooveUp(this); break;
+			case 1: getPartie().mooveDown(this); break;
+			case 2: getPartie().mooveLeft(this); break;
+			case 3: getPartie().mooveRight(this); break;
+		}
 	}
 
 }

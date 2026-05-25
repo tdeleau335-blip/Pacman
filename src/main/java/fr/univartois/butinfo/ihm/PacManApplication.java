@@ -52,9 +52,10 @@ public class PacManApplication extends Application {
 		controller.setPartie(partie);
 		
 		partie.initGame();
-       
+
         // Ensuite, on la place dans une Scene...
         Scene scene = new Scene(viewContent);
+        controller.setScene(scene);
         // que l'on place elle-même dans la fenêtre.
         stage.setScene(scene);
 
